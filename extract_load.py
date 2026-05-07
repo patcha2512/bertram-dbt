@@ -3,22 +3,21 @@ import pandas as pd
 from sqlalchemy import create_engine
 from urllib.parse import quote_plus
 import logging
+from dotenv import load_dotenv
+import os
 
-# ==========================================
-# CONFIG - แก้ตรงนี้ค่ะ
-# ==========================================
 
-# DWH Source Server
-DWH_SERVER   = "bertram-dwh.public.b0c2dd769eb5.database.windows.net,3342"
-DWH_DATABASE = "BT_DWH"
-DWH_USER     = "biuser"
-DWH_PASSWORD = "Bertram*123"
+# โหลดค่าจาก .env
+load_dotenv()
+DWH_SERVER   = os.getenv("DWH_SERVER")
+DWH_DATABASE = os.getenv("DWH_DATABASE")
+DWH_USER     = os.getenv("DWH_USER")
+DWH_PASSWORD = os.getenv("DWH_PASSWORD")
 
-# Target Server (bt_claude)
-TARGET_SERVER   = "bertram-publicdb.database.windows.net"
-TARGET_DATABASE = "bt_claude"
-TARGET_USER     = "dbt_user"
-TARGET_PASSWORD = "D#9mXp@2026Bert!"
+TARGET_SERVER   = os.getenv("TARGET_SERVER")
+TARGET_DATABASE = os.getenv("TARGET_DATABASE")
+TARGET_USER     = os.getenv("TARGET_USER")
+TARGET_PASSWORD = os.getenv("TARGET_PASSWORD")
 
 # Tables ที่ต้องการดึง
 TABLES = [
